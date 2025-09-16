@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jorge Baez - Portfolio</title>
+
+  <!-- Google Font + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root{
+      --bg: #ffffff;
+      --text: #222;
+      --muted: #666;
+      --card: #ffffff;
+      --card-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      --primary: #0072ce;
+      --accent: #25d366;
+      --footer-bg: #111;
+      --footer-text: #aaa;
+    }
+    body.dark{
+      --bg: #0f1720;
+      --text: #e6eef8;
+      --muted: #9aa6b2;
+      --card: #111827;
+      --card-shadow: 0 8px 26px rgba(0,0,0,0.6);
+      --primary: #3ea2ff;
+      --accent: #1ebe5d;
+      --footer-bg: #020609;
+      --footer-text: #788495;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.5;
+      -webkit-font-smoothing:antialiased;
+      transition: background .28s ease, color .28s ease;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:14px 22px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.6));
+      backdrop-filter: blur(6px);
+      border-bottom:1px solid rgba(0,0,0,0.04);
+    }
+    body.dark header{
+      background: linear-gradient(180deg, rgba(8,10,14,0.6), rgba(8,10,14,0.4));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .logo{font-weight:700; color:var(--primary); font-size:1.15rem}
+    nav{display:flex;align-items:center;gap:14px}
+    nav a{font-weight:600; font-size:0.95rem; padding:8px 10px; border-radius:8px}
+    nav a:hover{color:var(--primary); background: rgba(0,0,0,0.03)}
+    .menu-toggle{display:none;font-size:1.1rem;padding:8px;border-radius:8px; cursor:pointer}
+    .lang-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 10px;
+      border-radius:8px;
+      border:1px solid rgba(0,0,0,0.06);
+      background:transparent;
+      cursor:pointer;
+      font-weight:600;
+    }
+    body.dark .lang-btn{border-color: rgba(255,255,255,0.04)}
+
+    .hero {
+      height: 100vh;
+      background: url("M.webp") no-repeat center center/cover;
+      display: flex;
+      align-items: center;
+      padding-left: 8%;
+      color: white;
+      position: relative;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+    }
+    .hero-text {
+      position: relative;
+      max-width: 600px;
+      z-index: 1;
+    }
+    .hero-text h1 { font-size: 2.8rem; margin-bottom: 1rem; color: #fff; }
+    .hero-text p { font-size: 1.2rem; margin-bottom: 1.5rem; color: #ddd; }
+    .btn-whatsapp {
+      display: inline-block;
+      background: #25D366;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-whatsapp:hover { background: #1ebe5d; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    .skills{ padding:60px 0; }
+    .skills h2{ text-align:center; margin-bottom:20px; }
+    .skills-list{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
+    .skill{
+      background:var(--card); padding:22px; border-radius:12px;
+      box-shadow:var(--card-shadow); text-align:center;
+      transition:transform .28s ease,box-shadow .28s ease;
+    }
+    .skill:hover{transform:translateY(-6px)}
+    .skill i{font-size:1.9rem;color:var(--primary);margin-bottom:10px}
+    .skill h3{margin:8px 0;font-size:1rem}
+    .skill p{margin:0;color:var(--muted);font-size:0.95rem}
+
+    .cases{ padding:60px 0; }
+    .cases h2{ text-align:center; margin-bottom:20px; }
+    .case-list{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:22px; }
+    .case{
+      background:var(--card); border-radius:14px; overflow:hidden;
+      box-shadow:var(--card-shadow); transition:transform .28s ease,box-shadow .28s ease;
+    }
+    .case:hover{transform:translateY(-6px)}
+    .case img{height:180px;object-fit:cover;width:100%}
+    .meta{padding:16px 18px}
+    .badge{display:inline-block;background:var(--primary);color:white;padding:6px 10px;font-size:0.8rem;border-radius:999px;margin-bottom:10px}
+    .case h3{margin:6px 0 8px;font-size:1.05rem}
+    .metrics{color:var(--muted);font-weight:600;font-size:0.9rem}
+
+    #contact{ padding:60px 0; }
+    #contact h2{ text-align:center; margin-bottom:20px; }
+    .contact-row{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:8px;}
+    .contact-card{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--card-shadow);display:flex;align-items:center;gap:12px;}
+    .toggle-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600;border:1px solid rgba(0,0,0,0.06);background:transparent;}
+    body.dark .toggle-btn{border-color: rgba(255,255,255,0.05)}
+
+    .whatsapp-btn{
+      position:fixed;right:20px;bottom:22px;background:var(--accent);color:#fff;
+      padding:12px 14px;border-radius:50%;box-shadow:0 8px 24px rgba(0,0,0,0.2);
+      z-index:1200;font-size:1.3rem;
+    }
+
+    footer{margin-top:26px;padding:22px 0;text-align:center;background:var(--footer-bg);color:var(--footer-text);}
+    footer a{color:#fff;font-weight:600}
+
+    @media(max-width:768px){
+      .hero {padding: 0 10%; text-align: center; justify-content: center;}
+      .hero-text h1 { font-size: 2rem; }
+      .hero-text p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div style="display:flex;align-items:center;gap:14px">
+      <a class="logo" href="#">Jorge Baez</a>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+      <nav id="mainNav" aria-label="Navegación principal">
+        <a href="#skills" id="navAbout">Sobre mí</a>
+        <a href="#projects" id="navProjects">Proyectos</a>
+        <a href="#contact" id="navContact">Contacto</a>
+      </nav>
+      <button class="lang-btn" id="langBtn" aria-label="Cambiar idioma">
+        <i class="fa-solid fa-globe"></i>
+        <span id="langLabel">ES</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1 id="heroTitle">Transformo Datos en Decisiones</h1>
+        <p id="heroDesc">Dashboarding, análisis de datos y automatización para impulsar el crecimiento de tu negocio.</p>
+        <a id="heroBtn" class="btn-whatsapp" href="https://wa.me/573017945738?text=Hola%20Jorge" target="_blank">
+          Escríbeme al WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="skills" id="skills">
+      <div class="container">
+        <h2 id="skillsH2">Qué hago</h2>
+        <p class="lead" id="skillsLead">Me especializo en convertir datos en decisiones mediante dashboards, consultas y automatizaciones.</p>
+        <div class="skills-list">
+          <div class="skill">
+            <i class="fa-solid fa-chart-line"></i>
+            <h3 id="skill1Title">Inteligencia de Negocios</h3>
+            <p id="skill1Desc">Creación de dashboards con Power BI para descubrir insights accionables.</p>
+          </div>
+          <div class="skill">
+            <i class="fa-solid fa-database"></i>
+            <h3 id="skill2Title">Gestión de Datos</h3>
+            <p id="skill2Desc">SQL para transformar, limpiar y consultar grandes volúmenes de datos.</p>
+          </div>
+          <div class="skill">
+            <i class="fa-solid fa-code"></i>
+            <h3 id="skill3Title">Análisis con Python</h3>
+            <p id="skill3Desc">Automatización, análisis avanzado y visualización con Python.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="cases" id="projects">
+      <div class="container">
+        <h2 id="casesH2">Proyectos seleccionados</h2>
+        <div class="case-list">
+          <!-- case 1 -->
+          <article class="case">
+            <a href="https://app.powerbi.com/view?r=eyJrIjoiNDBhYjM5ZGQtYmE3Ny00MDk4LWE4Y2EtNjJjMjk4MzIxMjExIiwidCI6IjNkNmQwOGMxLWJlMzAtNDhjNy05NWQzLTI0NTA3MTQ4ZmQ0NCJ9" target="_blank">
+  <img src="CRM.png" alt="Dashboard CRM" style="width:300px; border-radius:10px; cursor:pointer;">
+</a>
+            <div class="meta">
+              <span id="case1Badge" class="badge">Ventas & CRM</span>
+              <h3 id="case1Title">Gestión de Relación con Clientes (CRM)</h3>
+              <p id="case1Desc">Dashboard interactivo para monitorear presupuesto vs real, rendimiento de consultores y ventas cerradas.</p>
+              <p id="case1Metrics" class="metrics">Destacados: Presupuesto vs Real • Leads • Cotizaciones • Ventas</p>
+            </div>
+          </article>
+          <!-- case 2 -->
+          <article class="case">
+            <a href="https://app.powerbi.com/view?r=eyJrIjoiZjRmY2Y4OTItYjBhOS00ZTY5LWIxY2QtMjExM2U2ZTJmYWE4IiwidCI6IjNkNmQwOGMxLWJlMzAtNDhjNy05NWQzLTI0NTA3MTQ4ZmQ0NCJ9" target="_blank">
+  <img src="RM.png" alt="Dashboard RM" style="width:300px; border-radius:10px; cursor:pointer;">
+</a>
+            <div class="meta">
+              <span id="case2Badge" class="badge">Manufactura</span>
+              <h3 id="case2Title">Optimización de Línea - Rolling Mill</h3>
+              <p id="case2Desc">Análisis de tiempos de inactividad, rendimiento y tasa de defectos para mejorar throughput.</p>
+              <p id="case2Metrics" class="metrics">Impacto: Eficiencia • Mejora de calidad</p>
+            </div>
+          </article>
+          <!-- case 3 -->
+          <article class="case">
+            <a href="https://app.powerbi.com/view?r=eyJrIjoiMGRmMWEyZjEtMzZmYS00YzY4LWI2MjMtMWRlMTFkYmM1NzE4IiwidCI6IjNkNmQwOGMxLWJlMzAtNDhjNy05NWQzLTI0NTA3MTQ4ZmQ0NCJ9" target="_blank">
+  <img src="DW.png" alt="Dashboard DW" style="width:300px; border-radius:10px; cursor:pointer;">
+</a>
+            <div class="meta">
+              <span id="case3Badge" class="badge">Operaciones</span>
+              <h3 id="case3Title">Análisis de Paradas (Downtime)</h3>
+              <p id="case3Desc">Análisis completo de duración, frecuencia y causas de paradas para optimizar mantenimientos.</p>
+              <p id="case3Metrics" class="metrics">Impacto: Menos interrupciones • Optimización de mantenimiento</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <h2 id="contactH2">Contacto</h2>
+        <div class="contact-row">
+          <div class="contact-card">
+            <div>
+              <strong>Contacto</strong><br>
+              <span id="contactEmail">Email: jorge@example.com</span>
+            </div>
+          </div>
+          <div class="contact-card">
+            <button id="themeToggle" class="toggle-btn">
+              <i id="themeIcon" class="fa-solid fa-moon"></i>
+              <span id="themeLabel">Dark</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating WhatsApp -->
+  <a class="whatsapp-btn" href="https://wa.me/573017945738?text=Hola%20Jorge" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <footer>
+    <p>© <span id="footerYear">2025</span> Jorge Baez. All rights reserved.</p>
+  </footer>
+
+  <!-- SCRIPT DE TRADUCCIONES -->
+  <script>
+    const translations = {
+      es: {
+        navAbout: "Sobre mí",
+        navProjects: "Proyectos",
+        navContact: "Contacto",
+        heroTitle: "Transformo Datos en Decisiones",
+        heroDesc: "Dashboarding, análisis de datos y automatización para impulsar el crecimiento de tu negocio.",
+        heroBtn: "Escríbeme al WhatsApp",
+        skillsH2: "Qué hago",
+        skillsLead: "Me especializo en convertir datos en decisiones mediante dashboards, consultas y automatizaciones.",
+        skill1Title: "Inteligencia de Negocios",
+        skill1Desc: "Creación de dashboards con Power BI para descubrir insights accionables.",
+        skill2Title: "Gestión de Datos",
+        skill2Desc: "SQL para transformar, limpiar y consultar grandes volúmenes de datos.",
+        skill3Title: "Análisis con Python",
+        skill3Desc: "Automatización, análisis avanzado y visualización con Python.",
+        casesH2: "Proyectos seleccionados",
+        case1Badge: "Ventas & CRM",
+        case1Title: "Gestión de Relación con Clientes (CRM)",
+        case1Desc: "Dashboard interactivo para monitorear presupuesto vs real, rendimiento de consultores y ventas cerradas.",
+        case1Metrics: "Destacados: Presupuesto vs Real • Leads • Cotizaciones • Ventas",
+        case2Badge: "Manufactura",
+        case2Title: "Optimización de Línea - Rolling Mill",
+        case2Desc: "Análisis de tiempos de inactividad, rendimiento y tasa de defectos para mejorar throughput.",
+        case2Metrics: "Impacto: Eficiencia • Mejora de calidad",
+        case3Badge: "Operaciones",
+        case3Title: "Análisis de Paradas (Downtime)",
+        case3Desc: "Análisis completo de duración, frecuencia y causas de paradas para optimizar mantenimientos.",
+        case3Metrics: "Impacto: Menos interrupciones • Optimización de mantenimiento",
+        contactH2: "Contacto",
+        contactEmail: "Email: jorge@example.com",
+        themeLabel: "Dark"
+      },
+      en: {
+        navAbout: "About",
+        navProjects: "Projects",
+        navContact: "Contact",
+        heroTitle: "I Turn Data into Decisions",
+        heroDesc: "Dashboarding, data analysis and automation to drive your business growth.",
+        heroBtn: "Message me on WhatsApp",
+        skillsH2: "What I Do",
+        skillsLead: "I specialize in turning data into decisions through dashboards, queries and automations.",
+        skill1Title: "Business Intelligence",
+        skill1Desc: "Building dashboards with Power BI to uncover actionable insights.",
+        skill2Title: "Data Management",
+        skill2Desc: "SQL for transforming, cleaning and querying large datasets.",
+        skill3Title: "Python Analytics",
+        skill3Desc: "Automation, advanced analysis and visualization with Python.",
+        casesH2: "Selected Projects",
+        case1Badge: "Sales & CRM",
+        case1Title: "Customer Relationship Management (CRM)",
+        case1Desc: "Interactive dashboard to monitor budget vs actuals, consultant performance and closed sales.",
+        case1Metrics: "Highlights: Budget vs Actual • Leads • Quotes • Sales",
+        case2Badge: "Manufacturing",
+        case2Title: "Line Optimization - Rolling Mill",
+        case2Desc: "Analysis of downtime, performance and defect rate to improve throughput.",
+        case2Metrics: "Impact: Efficiency • Quality improvement",
+        case3Badge: "Operations",
+        case3Title: "Downtime Analysis",
+        case3Desc: "Comprehensive analysis of duration, frequency and root causes of downtimes to optimize maintenance.",
+        case3Metrics: "Impact: Fewer interruptions • Maintenance optimization",
+        contactH2: "Contact",
+        contactEmail: "Email: jorge@example.com",
+        themeLabel: "Dark"
+      }
+    };
+
+    const langBtn = document.getElementById("langBtn");
+    const langLabel = document.getElementById("langLabel");
+    let currentLang = "es";
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      langLabel.textContent = lang.toUpperCase();
+      const t = translations[lang];
+
+      Object.keys(t).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = t[id];
+      });
+    }
+
+    langBtn.addEventListener("click", () => {
+      const newLang = currentLang === "es" ? "en" : "es";
+      setLanguage(newLang);
+    });
+
+    // Inicializa en español
+    setLanguage("es");
+  </script>
+</body>
+</html>
