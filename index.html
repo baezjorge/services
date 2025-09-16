@@ -165,7 +165,7 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-text">
-        <h1 id="heroTitle">Transformo Datos en Decisiones</h1>
+        <h1 id="heroTitle">Transformo Datos en Decisiones Inteligentes</h1>
         <p id="heroDesc">Dashboarding, análisis de datos y automatización para impulsar el crecimiento de tu negocio.</p>
         <a id="heroBtn" class="btn-whatsapp" href="https://wa.me/573017945738?text=Hola%20Jorge" target="_blank">Escríbeme al WhatsApp</a>
       </div>
@@ -195,8 +195,8 @@
             </a>
             <div class="meta">
               <span class="badge">Ventas & CRM</span>
-              <h3>Gestión de Relación con Clientes (CRM)</h3>
-              <p>Dashboard interactivo para monitorear presupuesto vs real, rendimiento de consultores y ventas cerradas.</p>
+              <h3 id="proj1Title">Gestión de Relación con Clientes (CRM)</h3>
+              <p id="proj1Desc">Dashboard interactivo para monitorear presupuesto vs real, rendimiento de consultores y ventas cerradas.</p>
             </div>
           </article>
           <article class="case">
@@ -205,8 +205,8 @@
             </a>
             <div class="meta">
               <span class="badge">Manufactura</span>
-              <h3>Optimización de Línea - Rolling Mill</h3>
-              <p>Análisis de tiempos de inactividad, rendimiento y tasa de defectos para mejorar throughput.</p>
+              <h3 id="proj2Title">Optimización de Línea - Rolling Mill</h3>
+              <p id="proj2Desc">Análisis de tiempos de inactividad, rendimiento y tasa de defectos para mejorar throughput.</p>
             </div>
           </article>
           <article class="case">
@@ -215,8 +215,8 @@
             </a>
             <div class="meta">
               <span class="badge">Operaciones</span>
-              <h3>Análisis de Paradas (Downtime)</h3>
-              <p>Análisis completo de duración, frecuencia y causas de paradas para optimizar mantenimientos.</p>
+              <h3 id="proj3Title">Análisis de Paradas (Downtime)</h3>
+              <p id="proj3Desc">Análisis completo de duración, frecuencia y causas de paradas para optimizar mantenimientos.</p>
             </div>
           </article>
         </div>
@@ -228,7 +228,7 @@
       <div class="container">
         <h2 id="contactH2">Contacto</h2>
         <div class="contact-row">
-          <div class="contact-card"><strong>Contacto</strong><br><span>Email: jorge@example.com</span></div>
+          <div class="contact-card"><strong>Contacto</strong><br><span>Email: jorgebaez7@gmail.com</span></div>
           <div class="contact-card"><button id="themeToggle" class="toggle-btn"><i class="fa-solid fa-moon"></i><span id="themeLabel">Dark</span></button></div>
         </div>
       </div>
@@ -242,9 +242,79 @@
 
   <!-- JS -->
   <script>
+    // Toggle menú responsive
     const menuToggle=document.getElementById("menuToggle");
     const mainNav=document.getElementById("mainNav");
     menuToggle.addEventListener("click",()=>{mainNav.classList.toggle("show")});
+
+    // Traducciones ES / EN
+    const translations = {
+      es: {
+        navAbout:"Sobre mí",
+        navProjects:"Proyectos",
+        navContact:"Contacto",
+        heroTitle:"Transformo Datos en Decisiones Inteligentes",
+        heroDesc:"Dashboarding, análisis de datos y automatización para impulsar el crecimiento de tu negocio.",
+        heroBtn:"Escríbeme al WhatsApp",
+        skillsH2:"Qué hago",
+        skillsLead:"Me especializo en convertir datos en decisiones mediante dashboards, consultas y automatizaciones.",
+        skill1Title:"Inteligencia de Negocios",
+        skill1Desc:"Creación de dashboards con Power BI para descubrir insights accionables.",
+        skill2Title:"Gestión de Datos",
+        skill2Desc:"SQL para transformar, limpiar y consultar grandes volúmenes de datos.",
+        skill3Title:"Análisis con Python",
+        skill3Desc:"Automatización, análisis avanzado y visualización con Python.",
+        casesH2:"Proyectos seleccionados",
+        proj1Title:"Gestión de Relación con Clientes (CRM)",
+        proj1Desc:"Dashboard interactivo para monitorear presupuesto vs real, rendimiento de consultores y ventas cerradas.",
+        proj2Title:"Optimización de Línea - Rolling Mill",
+        proj2Desc:"Análisis de tiempos de inactividad, rendimiento y tasa de defectos para mejorar throughput.",
+        proj3Title:"Análisis de Paradas (Downtime)",
+        proj3Desc:"Análisis completo de duración, frecuencia y causas de paradas para optimizar mantenimientos.",
+        contactH2:"Contacto"
+      },
+      en: {
+        navAbout:"About me",
+        navProjects:"Projects",
+        navContact:"Contact",
+        heroTitle:"I Turn Data into Smart Decisions",
+        heroDesc:"Dashboarding, data analysis and automation to boost your business growth.",
+        heroBtn:"Write me on WhatsApp",
+        skillsH2:"What I Do",
+        skillsLead:"I specialize in turning data into decisions through dashboards, queries and automations.",
+        skill1Title:"Business Intelligence",
+        skill1Desc:"Creating dashboards with Power BI to uncover actionable insights.",
+        skill2Title:"Data Management",
+        skill2Desc:"SQL to transform, clean and query large volumes of data.",
+        skill3Title:"Python Analytics",
+        skill3Desc:"Automation, advanced analysis and visualization with Python.",
+        casesH2:"Selected Projects",
+        proj1Title:"Customer Relationship Management (CRM)",
+        proj1Desc:"Interactive dashboard to monitor budget vs actuals, consultant performance and closed sales.",
+        proj2Title:"Line Optimization - Rolling Mill",
+        proj2Desc:"Analysis of downtime, performance and defect rate to improve throughput.",
+        proj3Title:"Downtime Analysis",
+        proj3Desc:"Complete analysis of duration, frequency and causes of stoppages to optimize maintenance.",
+        contactH2:"Contact"
+      }
+    };
+
+    let currentLang = "es";
+    const langBtn = document.getElementById("langBtn");
+    const langLabel = document.getElementById("langLabel");
+
+    function applyTranslation(lang){
+      Object.keys(translations[lang]).forEach(id=>{
+        const el=document.getElementById(id);
+        if(el) el.textContent=translations[lang][id];
+      });
+      langLabel.textContent = lang === "es" ? "ES" : "EN";
+    }
+
+    langBtn.addEventListener("click",()=>{
+      currentLang = currentLang === "es" ? "en" : "es";
+      applyTranslation(currentLang);
+    });
   </script>
 </body>
 </html>
